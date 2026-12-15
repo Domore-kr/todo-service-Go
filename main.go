@@ -42,7 +42,7 @@ func main() {
 			fmt.Println("pong")
 		},
 		"history": func() {
-			history := append([]Message(nil), msgs[:len(msgs)-1]...)
+			history := slices.Clone(msgs)
 			slices.SortFunc(history, func(a, b Message) int {
 				return a.sentAt.Compare(b.sentAt)
 			})
